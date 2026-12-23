@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Build the Cash-Up yourself · every prompt, in order</title>
+<meta name="claude:search" content="A build-along guide with five copyable AI prompts that build a cash drawer counter app, each with a checkpoint of what you should see and the common wrong turn. Dark green step cards with copy buttons.">
+<meta name="description" content="Build-along pack for Build It With AI, Episode 57: the five prompts that build the Cash-Up drawer counter, what you should see after each, and the wrong turns to watch for.">
+<link rel="icon" href="icon-192.png" type="image/png"><link rel="canonical" href="https://jonathangeorgegatz.github.io/cash-up/build.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Build It With AI"><meta property="og:title" content="Build the Cash-Up yourself: every prompt, in order">
+<meta property="og:description" content="Five prompts, what you should see after each, and the wrong turns. Episode 57 of Build It With AI.">
+<meta property="og:url" content="https://jonathangeorgegatz.github.io/cash-up/build.html"><meta property="og:image" content="https://jonathangeorgegatz.github.io/cash-up/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="The Cash-Up build-along pack">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Build the Cash-Up yourself"><meta name="twitter:description" content="Five prompts, in order, with checkpoints."><meta name="twitter:image" content="https://jonathangeorgegatz.github.io/cash-up/og.png">
+<style>/* Build It With AI · App Kit v1 (12-20). Shared look for every rebuilt tool.
+   A tool sets only --acc / --acc-ink (+ optional --tint-a/--tint-b) on :root. Light + dark follow the device. */
+:root{color-scheme:light dark;
+ --acc:#ff7a59;--acc-ink:#2a0b18;--tint-a:#5a1630;--tint-b:#3d0e22;
+ --bg:#1f0811;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--field:rgba(0,0,0,.25);--line:rgba(255,255,255,.1);
+ --ink:#fff4f6;--mute:rgba(255,236,241,.62);--ok:#7ee2ae;--warn-bg:rgba(255,160,110,.12);--warn-ink:#ffd2bf;--paper:#fffaf4;--paper2:#ffece3;--paper-ink:#2a0b18;
+ --bar:rgba(25,6,13,.82);--shadow:0 10px 30px rgba(0,0,0,.28);--r:22px;
+ --f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",Inter,Roboto,system-ui,sans-serif;
+ --fd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",Inter,Roboto,system-ui,sans-serif}
+@media (prefers-color-scheme:light){:root{
+ --bg:#fbf4f5;--card:#ffffff;--card2:rgba(42,11,24,.06);--field:rgba(42,11,24,.04);--line:rgba(42,11,24,.1);
+ --ink:#2a0b18;--mute:rgba(42,11,24,.58);--ok:#16a066;--warn-bg:#fff0e8;--warn-ink:#9a3b14;--bar:rgba(251,244,245,.86);--paper:#fff0ea;--paper2:#ffe2d4;--shadow:0 10px 30px rgba(90,22,48,.12);
+ --tint-a:#ffd9e2;--tint-b:#ffe9ee}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(120% 60% at 85% -10%,var(--tint-a) 0%,transparent 60%),radial-gradient(90% 50% at -10% 10%,var(--tint-b) 0%,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.45 var(--f);overflow-x:clip;letter-spacing:-.006em}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:12px}
+/* header */
+.k-head .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-block:calc(env(safe-area-inset-top,0px) + 14px) 14px;flex-wrap:wrap}
+.k-back{display:inline-flex;align-items:center;gap:2px;font-weight:600;font-size:15px;color:var(--acc);text-decoration:none;min-height:32px}
+.k-title{margin:2px 0 0;font:800 clamp(34px,7vw,52px)/1.02 var(--fd);letter-spacing:-.035em}
+.k-pill{position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--card2);font-weight:600;font-size:15px}
+.k-pill input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+/* segmented control */
+.k-seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card2);border-radius:14px;padding:4px;max-width:420px;margin-bottom:18px}
+.k-seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;background:var(--ink);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.k-seg button{position:relative;z-index:1;height:38px;font-weight:600;font-size:15px;color:var(--mute)}
+.k-seg button[aria-selected=true]{color:var(--bg)}
+/* layout */
+.k-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media(max-width:800px){.k-grid{grid-template-columns:minmax(0,1fr)}}
+.k-col{display:grid;gap:16px}
+.k-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.k-card{box-shadow:none;backdrop-filter:blur(20px)}}
+.k-ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.k-ch h2{margin:0;font:700 19px/1.2 var(--fd);letter-spacing:-.02em}
+.k-hint{font-size:14px;color:var(--mute)}
+.k-banner{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:color-mix(in srgb,var(--acc) 14%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:16px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+/* inputs */
+.k-money{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k-field{display:block;background:var(--field);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.k-field>span{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.k-field div{display:flex;align-items:baseline;gap:2px}
+.k-field b{font-weight:700;font-size:24px;color:var(--mute)}
+.k-field input{width:100%;border:0;background:none;font-weight:700;font-size:28px;letter-spacing:-.02em;padding:0;min-height:40px;outline:none}
+.k-field input::placeholder{color:var(--mute);opacity:.45}
+.k-field:focus-within{border-color:var(--acc)}
+.k-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.k-total strong{font:800 40px/1 var(--fd);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.k-input{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--field);padding:0 14px;font-size:16px;width:100%}
+.k-time{height:44px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--field);padding:0 10px;min-width:8.5em}
+/* rows */
+.k-rows{list-style:none;margin:0;padding:0}
+.k-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.k-row:first-child{border-top:0}
+.k-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;color:#2a0b18}
+.k-row.off .k-av{filter:grayscale(1) opacity(.55)}
+.k-row .nm{font-weight:600}.k-row.off .nm{color:var(--mute)}
+.k-sub{font-weight:500;font-size:13px;color:var(--mute);margin-left:4px}
+.k-link{font-size:14px;color:var(--acc);font-weight:600;display:inline-flex;gap:6px;align-items:center;min-height:30px;border-radius:8px}
+.k-quiet{font-size:14px;color:var(--mute);display:inline-flex;min-height:30px;align-items:center}
+.k-expand{grid-column:2/-1;display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;padding-top:4px}
+.k-expand label{display:grid;gap:2px;font-size:12px;color:var(--mute)}
+/* controls */
+.k-sw{width:51px;height:31px;border-radius:999px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line);position:relative;flex:none}
+.k-sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.k-sw[aria-checked=true]{background:var(--ok);box-shadow:none}
+.k-sw[aria-checked=true] i{transform:translateX(20px)}
+.k-chips{display:flex;gap:6px;flex-wrap:wrap}
+.k-chip{height:36px;padding:0 14px;border-radius:999px;background:var(--card2);font-size:14px;font-weight:600;color:var(--mute)}
+.k-chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.k-btn{height:48px;padding:0 20px;border-radius:14px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:16px}
+.k-btn:disabled{opacity:.4;cursor:default}
+.k-ghost{height:44px;padding:0 16px;border-radius:12px;background:var(--card2);font-weight:600;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.k-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card2)}
+.k-step{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);gap:10px}
+.k-step:first-child{border-top:0}
+.k-step .ctl{display:flex;align-items:center;background:var(--card2);border-radius:12px}
+.k-step .ctl button{width:44px;height:40px;font-size:22px;font-weight:600}
+.k-step .ctl span{min-width:3.2em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.k-add{display:grid;gap:10px;padding-top:12px;margin-top:4px;border-top:1px solid var(--line)}
+.k-add .row{display:flex;gap:8px}
+/* states */
+.k-empty{text-align:center;padding:18px 6px 6px}.k-empty .big{font:700 20px/1.25 var(--fd);margin:0 0 4px}.k-empty p{margin:0 0 4px;color:var(--mute)}
+.k-place{border:1.5px dashed var(--line);border-radius:16px;padding:26px 16px;text-align:center;color:var(--mute)}
+.k-info{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+.k-info.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.k-info svg{flex:none;margin-top:1px}
+/* paper slips */
+.k-slips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.k-slip{background:var(--paper);color:var(--paper-ink);border-radius:14px 14px 4px 4px;padding:14px 14px 20px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+ -webkit-mask:radial-gradient(circle 5px at 50% 100%,#0000 98%,#000) bottom/12px 100% repeat-x;mask:radial-gradient(circle 5px at 50% 100%,#0000 98%,#000) bottom/12px 100% repeat-x}
+@media (prefers-color-scheme:light){.k-slip{box-shadow:0 0 0 1px rgba(42,11,24,.08),0 10px 24px rgba(90,22,48,.12)}}
+.k-slip.alt{background:var(--paper2)}
+.k-slip .r{font-size:12px;font-weight:600;color:#9a5a6c}.k-slip .n{font-weight:700;margin-top:2px}
+.k-slip .a{font:800 30px/1.1 var(--fd);letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.k-slip small{display:block;color:#7a4a5a;font-size:13px}
+/* lists + tables */
+.k-list{list-style:none;margin:0;padding:0}.k-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.k-list li:first-child{border-top:0}
+.k-big{font:800 42px/1.05 var(--fd);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.k-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.k-table th,.k-table td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}.k-table th{font-size:13px;color:var(--mute);font-weight:500}.k-table .rt{text-align:right}
+.k-scroll{overflow-x:auto}
+/* action bar + toast */
+.k-main{padding-bottom:130px}
+.k-bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bar);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.k-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.k-bar .st{font-size:14px;color:var(--mute)}.k-bar .st b{display:block;color:var(--ink);font-size:17px}.k-bar .st b.ok{color:var(--ok)}
+.k-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;box-shadow:0 12px 30px rgba(0,0,0,.35);max-width:92vw;font-weight:600;white-space:nowrap}
+.k-toast button{height:36px;padding:0 14px;border-radius:10px;background:var(--bg);color:var(--ink)}
+.k-foot{font-size:13px;color:var(--mute);margin-top:26px}
+@media(prefers-reduced-motion:no-preference){.k-seg .thumb{transition:transform .32s cubic-bezier(.2,.9,.25,1)}.k-sw i{transition:transform .25s cubic-bezier(.2,.9,.25,1)}.k-sw{transition:background .2s}.k-slip{animation:k-rise .35s cubic-bezier(.2,.9,.25,1) both}@keyframes k-rise{from{opacity:0;transform:translateY(8px)}}.k-toast{animation:k-rise .25s ease-out}}
+@media print{.k-bar,.k-toast,.k-seg,.k-back{display:none!important}body{background:#fff;color:#000}}
+
+:root{--acc:#3fd99a;--acc-ink:#062014;--tint-a:#0f3a2c;--tint-b:#0a2a22;--bg:#07150f}
+@media (prefers-color-scheme:light){:root{--ink:#0b231a;--mute:rgba(11,35,26,.6);--line:rgba(11,35,26,.11);--card2:rgba(11,35,26,.06);--field:rgba(11,35,26,.04);--acc:#0c8f58;--acc-ink:#fff;--tint-a:#cdeedd;--tint-b:#e2f5ea;--bg:#f3f8f5}}
+.bp{margin-bottom:16px;max-width:820px}
+.bp h2{display:flex;gap:12px;align-items:center}
+.no{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;background:var(--acc);color:var(--acc-ink);font-size:16px;flex:none}
+.why{color:var(--mute);margin:0 0 12px}
+.pr{background:var(--field);border:1px solid var(--line);border-radius:16px;padding:14px}
+.pr pre{white-space:pre-wrap;margin:0 0 12px;font:15px/1.55 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.lede{font-size:18px;max-width:60ch;color:var(--mute);margin:6px 0 22px}
+</style></head><body>
+<header class="k-head"><div class="wrap"><div><a class="k-back" href="./"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg>The Cash-Up</a><h1 class="k-title">Build it yourself</h1></div></div></header>
+<main class="wrap" style="padding-bottom:60px">
+<p class="lede">Five prompts, in the order we used them in Episode 57. Paste each into your AI assistant, check what you get against the checkpoint, and fix the wrong turns the same way we did. Your answers will be worded differently; the numbers should match.</p>
+<article class="k-card bp" id="step-1">
+ <div class="k-ch"><h2><span class="no">1</span>Write the rule before the code</h2></div>
+ <p class="why">If the AI writes the rule in plain English first, you can check it in ten seconds, and it becomes the test every later draft has to pass.</p>
+ <div class="pr"><pre id="p1">I own a small bakery. Every night I count the cash drawer. Before you write any code, write the rule in plain English: how much cash should be in the drawer when I close, and how to tell if I&#x27;m over or short. Use three things: the cash I put in the drawer in the morning (my float), today&#x27;s cash sales from the register, and any cash I paid out of the drawer during the day. Then show me three example nights with the answer for each.</pre><button class="k-btn cp" data-copy="p1">Copy prompt</button></div>
+ <div class="k-info"><span><b>You should see:</b> A short rule: should be = morning float + cash sales − paid-outs, and over/short = what you counted − what should be there. Three worked examples.</span></div>
+ <div class="k-info warn"><span><b>Common wrong turn:</b> If the rule leaves out the morning float, stop here and say so. Every later draft gets that wrong too.</span></div>
+</article>
+<article class="k-card bp" id="step-2">
+ <div class="k-ch"><h2><span class="no">2</span>Give it a real, messy example</h2></div>
+ <p class="why">Toy numbers hide bugs. A real night with rolls and pennies is where a first draft breaks, and you want it to break in front of you, not at 10:40 pm.</p>
+ <div class="pr"><pre id="p2">Now build it as one HTML file I can open on my phone. I count by bills and coins: $100, $50, $20, $10, $5, $1, quarters, dimes, nickels, pennies, and rolled coins ($10 quarter rolls, $5 dime rolls, $2 nickel rolls, 50¢ penny rolls). Give each one a big + and − button. Test it with last Tuesday: I started with $150.00, the register says $645.90 in cash sales, nothing was paid out, and I counted one $100, twenty-two $20s, nine $10s, thirteen $5s, forty-one $1s, one quarter roll, eighteen quarters, twenty-one dimes and six nickels. Tell me what the app says.</pre><button class="k-btn cp" data-copy="p2">Copy prompt</button></div>
+ <div class="k-info"><span><b>You should see:</b> You counted $752.90. The drawer should hold $795.90, so the answer is $43.00 short.</span></div>
+ <div class="k-info warn"><span><b>Common wrong turn:</b> Our first draft said &quot;$107.00 over&quot;. It compared the drawer to cash sales and forgot the $150 float. The rule from step 1 caught it: paste the rule back in and ask it to follow it exactly.</span></div>
+</article>
+<article class="k-card bp" id="step-3">
+ <div class="k-ch"><h2><span class="no">3</span>Make it show its math</h2></div>
+ <p class="why">At closing time nobody trusts a number they can&#x27;t check. One sentence of math on screen turns &quot;the app says&quot; into &quot;I can see why&quot;.</p>
+ <div class="pr"><pre id="p3">Show the math on screen as one sentence: what I started with + cash sales − paid out = what should be in the drawer, then what I counted, then over or short. Keep every amount in whole cents so it never drifts by a penny. Add a list of cash paid out (amount and what it was for). Then tell me exactly which bills and coins to leave in the drawer for tomorrow&#x27;s $150 float, using small bills and coins first, and how much goes to the bank.</pre><button class="k-btn cp" data-copy="p3">Copy prompt</button></div>
+ <div class="k-info"><span><b>You should see:</b> One plain sentence of math under a big over/short number, a paid-out list, the exact float to leave, and the deposit.</span></div>
+ <div class="k-info warn"><span><b>Common wrong turn:</b> If totals ever show something like 724.3999, the money is being stored as decimals. Ask for whole cents.</span></div>
+</article>
+<article class="k-card bp" id="step-4">
+ <div class="k-ch"><h2><span class="no">4</span>Make it remember, and ask what it can&#x27;t know</h2></div>
+ <p class="why">One bad night is noise. Three weeks is a pattern, but patterns can lie when two causes line up. Asking the AI to say when it can&#x27;t tell is how you keep from blaming the wrong person.</p>
+ <div class="pr"><pre id="p4">Save every night on my phone with who closed. After a couple of weeks, look for patterns: average over or short by day of the week and by who closed. If a pattern could be explained by two different things that always happen together, say that plainly instead of guessing.</pre><button class="k-btn cp" data-copy="p4">Copy prompt</button></div>
+ <div class="k-info"><span><b>You should see:</b> A history list and two small charts. In the sample: Tuesdays are $41.67 short on average, $125.00 over three Tuesdays, and the app warns that the same person closes every Tuesday, so it can&#x27;t tell a person from a day.</span></div>
+ <div class="k-info warn"><span><b>Common wrong turn:</b> If it confidently names a person, push back: &quot;Could it be the day instead?&quot;</span></div>
+</article>
+<article class="k-card bp" id="step-5">
+ <div class="k-ch"><h2><span class="no">5</span>Put it in your pocket</h2></div>
+ <p class="why">A tool you have to find on a laptop doesn&#x27;t get used at close. On the home screen, it does.</p>
+ <div class="pr"><pre id="p5">Make it installable to my phone&#x27;s home screen and make it work with no internet. Add Save a backup and Restore so I can move my data to a new phone, and an Erase button that asks twice.</pre><button class="k-btn cp" data-copy="p5">Copy prompt</button></div>
+ <div class="k-info"><span><b>You should see:</b> An Add to Home Screen option, the app opening with no signal, and the backup buttons.</span></div>
+ <div class="k-info warn"><span><b>Common wrong turn:</b> Installing needs the file to be served from a website (a free GitHub Pages site works), not opened straight from your files.</span></div>
+</article>
+
+<div class="k-card bp"><div class="k-ch"><h2>The finished app</h2></div><p class="why" style="margin:0 0 12px">Compare your build with ours, or just use it.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="k-btn" style="display:inline-grid;place-items:center;text-decoration:none" href="./">Open the Cash-Up</a><a class="k-ghost" href="index.html" download="cash-up.html">Download the file</a></div></div>
+<p class="k-foot">From <a href="https://www.youtube.com/@jonathangatz">Build It With AI</a>, Episode 57 · <a href="https://jonathangeorgegatz.github.io/tools/">all the free tools</a> · the sample bakery and its numbers are made up · not accounting advice.</p>
+</main>
+<div class="k-toast" id="k-toast" hidden><span></span><button hidden>Undo</button></div>
+<script>
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-copy]");if(!b)return;const t=document.getElementById(b.dataset.copy).textContent;
+try{await navigator.clipboard.writeText(t);b.textContent="Copied";}catch(err){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.copy));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected, press copy";}
+setTimeout(()=>b.textContent="Copy prompt",1800);});
+</script>
+<script data-goatcounter="https://classagatz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>

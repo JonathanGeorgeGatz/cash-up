@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cash drawer · DRAFT 1 (wrong on purpose, kept for the episode)</title>
+<!-- EP57 first draft, kept runnable so you can see the bug from the video.
+     BUG: it compares what you counted to cash sales only and never adds the morning float,
+     so Rosa's Tuesday ($752.90 counted, $645.90 cash sales, $150 float) shows "+$107.00 over"
+     instead of "$43.00 short". It also adds money as decimals instead of whole cents.
+     The real app is index.html in this folder. -->
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:520px;margin:24px auto;padding:0 16px;background:#111;color:#eee}
+.row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid #333}
+button{width:40px;height:40px;font-size:20px}input{width:120px;font-size:18px}.big{font-size:44px;font-weight:800;margin:16px 0}
+.warn{background:#5a1d14;padding:10px;border-radius:8px}</style></head><body>
+<p class="warn">Draft 1 from Build It With AI, Episode 57. This build is wrong on purpose (see the comment at the top of the file). Use the real app: <a href="./" style="color:#8fe">the Cash-Up</a>.</p>
+<h1>Cash drawer</h1>
+<p>Cash sales from register: $<input id="sales" value="645.90"></p>
+<div id="rows"></div><div class="big" id="ans"></div>
+<script>
+var D=[["$100",100,1],["$50",50,0],["$20",20,22],["$10",10,9],["$5",5,13],["$1",1,41],["Quarters",0.25,18],["Dimes",0.10,21],["Nickels",0.05,6],["Pennies",0.01,0],["Quarter rolls",10,1],["Dime rolls",5,0],["Nickel rolls",2,0],["Penny rolls",0.5,0]];
+function draw(){var h="",total=0;D.forEach(function(d,i){total+=d[1]*d[2];h+='<div class="row"><span>'+d[0]+'</span><span><button onclick="D['+i+'][2]=Math.max(0,D['+i+'][2]-1);draw()">−</button> '+d[2]+' <button onclick="D['+i+'][2]++;draw()">+</button></span></div>'});
+document.getElementById("rows").innerHTML=h;var diff=total-parseFloat(document.getElementById("sales").value||0);
+document.getElementById("ans").textContent=(diff>=0?"+$":"-$")+Math.abs(diff).toFixed(2)+(diff>=0?" over":" short");}
+document.getElementById("sales").oninput=draw;draw();
+</script></body></html>

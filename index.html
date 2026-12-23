@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Cash-Up · count the drawer in a minute</title>
+<meta name="claude:search" content="A mobile cash drawer counter for small shops. You tap in bills, coins and rolls at closing, enter cash sales and paid-outs, and it shows over or short with the math, which bills to leave as tomorrow's float and the bank deposit, plus a history that spots patterns by weekday and closer. Dark forest-green app with mint accents; an end-of-day till count or cash-up sheet.">
+<meta name="description" content="Free end-of-day cash drawer counter: tap in your bills and coins, see over or short with the math shown, what float to leave and what to deposit, and a history that spots patterns. Remembers everything. Works offline.">
+<meta name="theme-color" content="#f3f8f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07150f" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cash-Up"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="canonical" href="https://jonathangeorgegatz.github.io/cash-up/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Build It With AI">
+<meta property="og:title" content="The Cash-Up: count the drawer in a minute">
+<meta property="og:description" content="Tap in your bills and coins. Over or short with the math shown, tomorrow's float, the deposit, and a history that spots patterns. Free, no sign-up.">
+<meta property="og:url" content="https://jonathangeorgegatz.github.io/cash-up/">
+<meta property="og:image" content="https://jonathangeorgegatz.github.io/cash-up/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Cash-Up: a free end-of-day drawer counter from Build It With AI">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Cash-Up: count the drawer in a minute">
+<meta name="twitter:description" content="Over or short with the math shown, tomorrow's float, the deposit. Free, no sign-up.">
+<meta name="twitter:image" content="https://jonathangeorgegatz.github.io/cash-up/og.png">
+<!-- APP KIT v1: identity = forest/mint tint + mint accent + till-drawer icon. EP57. -->
+<style>
+/* Build It With AI · App Kit v1 (12-20). Shared look for every rebuilt tool.
+   A tool sets only --acc / --acc-ink (+ optional --tint-a/--tint-b) on :root. Light + dark follow the device. */
+:root{color-scheme:light dark;
+ --acc:#ff7a59;--acc-ink:#2a0b18;--tint-a:#5a1630;--tint-b:#3d0e22;
+ --bg:#1f0811;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--field:rgba(0,0,0,.25);--line:rgba(255,255,255,.1);
+ --ink:#fff4f6;--mute:rgba(255,236,241,.62);--ok:#7ee2ae;--warn-bg:rgba(255,160,110,.12);--warn-ink:#ffd2bf;--paper:#fffaf4;--paper2:#ffece3;--paper-ink:#2a0b18;
+ --bar:rgba(25,6,13,.82);--shadow:0 10px 30px rgba(0,0,0,.28);--r:22px;
+ --f:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI Variable","Segoe UI",Inter,Roboto,system-ui,sans-serif;
+ --fd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI Variable Display","Segoe UI",Inter,Roboto,system-ui,sans-serif}
+@media (prefers-color-scheme:light){:root{
+ --bg:#fbf4f5;--card:#ffffff;--card2:rgba(42,11,24,.06);--field:rgba(42,11,24,.04);--line:rgba(42,11,24,.1);
+ --ink:#2a0b18;--mute:rgba(42,11,24,.58);--ok:#16a066;--warn-bg:#fff0e8;--warn-ink:#9a3b14;--bar:rgba(251,244,245,.86);--paper:#fff0ea;--paper2:#ffe2d4;--shadow:0 10px 30px rgba(90,22,48,.12);
+ --tint-a:#ffd9e2;--tint-b:#ffe9ee}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(120% 60% at 85% -10%,var(--tint-a) 0%,transparent 60%),radial-gradient(90% 50% at -10% 10%,var(--tint-b) 0%,transparent 55%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.45 var(--f);overflow-x:clip;letter-spacing:-.006em}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:12px}
+/* header */
+.k-head .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding-block:calc(env(safe-area-inset-top,0px) + 14px) 14px;flex-wrap:wrap}
+.k-back{display:inline-flex;align-items:center;gap:2px;font-weight:600;font-size:15px;color:var(--acc);text-decoration:none;min-height:32px}
+.k-title{margin:2px 0 0;font:800 clamp(34px,7vw,52px)/1.02 var(--fd);letter-spacing:-.035em}
+.k-pill{position:relative;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px;border-radius:999px;background:var(--card2);font-weight:600;font-size:15px}
+.k-pill input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+/* segmented control */
+.k-seg{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--card2);border-radius:14px;padding:4px;max-width:420px;margin-bottom:18px}
+.k-seg .thumb{position:absolute;top:4px;bottom:4px;left:4px;background:var(--ink);border-radius:10px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.k-seg button{position:relative;z-index:1;height:38px;font-weight:600;font-size:15px;color:var(--mute)}
+.k-seg button[aria-selected=true]{color:var(--bg)}
+/* layout */
+.k-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media(max-width:800px){.k-grid{grid-template-columns:minmax(0,1fr)}}
+.k-col{display:grid;gap:16px}
+.k-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+@media (prefers-color-scheme:dark){.k-card{box-shadow:none;backdrop-filter:blur(20px)}}
+.k-ch{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:12px}
+.k-ch h2{margin:0;font:700 19px/1.2 var(--fd);letter-spacing:-.02em}
+.k-hint{font-size:14px;color:var(--mute)}
+.k-banner{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:color-mix(in srgb,var(--acc) 14%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:16px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+/* inputs */
+.k-money{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k-field{display:block;background:var(--field);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.k-field>span{display:block;font-size:13px;color:var(--mute);font-weight:500}
+.k-field div{display:flex;align-items:baseline;gap:2px}
+.k-field b{font-weight:700;font-size:24px;color:var(--mute)}
+.k-field input{width:100%;border:0;background:none;font-weight:700;font-size:28px;letter-spacing:-.02em;padding:0;min-height:40px;outline:none}
+.k-field input::placeholder{color:var(--mute);opacity:.45}
+.k-field:focus-within{border-color:var(--acc)}
+.k-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.k-total strong{font:800 40px/1 var(--fd);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.k-input{flex:1;height:48px;border-radius:14px;border:1px solid var(--line);background:var(--field);padding:0 14px;font-size:16px;width:100%}
+.k-time{height:44px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--field);padding:0 10px;min-width:8.5em}
+/* rows */
+.k-rows{list-style:none;margin:0;padding:0}
+.k-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.k-row:first-child{border-top:0}
+.k-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:17px;color:#2a0b18}
+.k-row.off .k-av{filter:grayscale(1) opacity(.55)}
+.k-row .nm{font-weight:600}.k-row.off .nm{color:var(--mute)}
+.k-sub{font-weight:500;font-size:13px;color:var(--mute);margin-left:4px}
+.k-link{font-size:14px;color:var(--acc);font-weight:600;display:inline-flex;gap:6px;align-items:center;min-height:30px;border-radius:8px}
+.k-quiet{font-size:14px;color:var(--mute);display:inline-flex;min-height:30px;align-items:center}
+.k-expand{grid-column:2/-1;display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;padding-top:4px}
+.k-expand label{display:grid;gap:2px;font-size:12px;color:var(--mute)}
+/* controls */
+.k-sw{width:51px;height:31px;border-radius:999px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line);position:relative;flex:none}
+.k-sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.k-sw[aria-checked=true]{background:var(--ok);box-shadow:none}
+.k-sw[aria-checked=true] i{transform:translateX(20px)}
+.k-chips{display:flex;gap:6px;flex-wrap:wrap}
+.k-chip{height:36px;padding:0 14px;border-radius:999px;background:var(--card2);font-size:14px;font-weight:600;color:var(--mute)}
+.k-chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.k-btn{height:48px;padding:0 20px;border-radius:14px;background:var(--acc);color:var(--acc-ink);font-weight:700;font-size:16px}
+.k-btn:disabled{opacity:.4;cursor:default}
+.k-ghost{height:44px;padding:0 16px;border-radius:12px;background:var(--card2);font-weight:600;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.k-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card2)}
+.k-step{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);gap:10px}
+.k-step:first-child{border-top:0}
+.k-step .ctl{display:flex;align-items:center;background:var(--card2);border-radius:12px}
+.k-step .ctl button{width:44px;height:40px;font-size:22px;font-weight:600}
+.k-step .ctl span{min-width:3.2em;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.k-add{display:grid;gap:10px;padding-top:12px;margin-top:4px;border-top:1px solid var(--line)}
+.k-add .row{display:flex;gap:8px}
+/* states */
+.k-empty{text-align:center;padding:18px 6px 6px}.k-empty .big{font:700 20px/1.25 var(--fd);margin:0 0 4px}.k-empty p{margin:0 0 4px;color:var(--mute)}
+.k-place{border:1.5px dashed var(--line);border-radius:16px;padding:26px 16px;text-align:center;color:var(--mute)}
+.k-info{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14.5px}
+.k-info.warn{background:var(--warn-bg);color:var(--warn-ink)}
+.k-info svg{flex:none;margin-top:1px}
+/* paper slips */
+.k-slips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.k-slip{background:var(--paper);color:var(--paper-ink);border-radius:14px 14px 4px 4px;padding:14px 14px 20px;box-shadow:0 10px 30px rgba(0,0,0,.18);
+ -webkit-mask:radial-gradient(circle 5px at 50% 100%,#0000 98%,#000) bottom/12px 100% repeat-x;mask:radial-gradient(circle 5px at 50% 100%,#0000 98%,#000) bottom/12px 100% repeat-x}
+@media (prefers-color-scheme:light){.k-slip{box-shadow:0 0 0 1px rgba(42,11,24,.08),0 10px 24px rgba(90,22,48,.12)}}
+.k-slip.alt{background:var(--paper2)}
+.k-slip .r{font-size:12px;font-weight:600;color:#9a5a6c}.k-slip .n{font-weight:700;margin-top:2px}
+.k-slip .a{font:800 30px/1.1 var(--fd);letter-spacing:-.03em;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.k-slip small{display:block;color:#7a4a5a;font-size:13px}
+/* lists + tables */
+.k-list{list-style:none;margin:0;padding:0}.k-list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}.k-list li:first-child{border-top:0}
+.k-big{font:800 42px/1.05 var(--fd);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.k-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+.k-table th,.k-table td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}.k-table th{font-size:13px;color:var(--mute);font-weight:500}.k-table .rt{text-align:right}
+.k-scroll{overflow-x:auto}
+/* action bar + toast */
+.k-main{padding-bottom:130px}
+.k-bar{position:fixed;left:0;right:0;bottom:0;z-index:6;padding-bottom:env(safe-area-inset-bottom,0px);background:var(--bar);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+.k-bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
+.k-bar .st{font-size:14px;color:var(--mute)}.k-bar .st b{display:block;color:var(--ink);font-size:17px}.k-bar .st b.ok{color:var(--ok)}
+.k-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:7;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);border-radius:14px;padding:8px 8px 8px 16px;box-shadow:0 12px 30px rgba(0,0,0,.35);max-width:92vw;font-weight:600;white-space:nowrap}
+.k-toast button{height:36px;padding:0 14px;border-radius:10px;background:var(--bg);color:var(--ink)}
+.k-foot{font-size:13px;color:var(--mute);margin-top:26px}
+@media(prefers-reduced-motion:no-preference){.k-seg .thumb{transition:transform .32s cubic-bezier(.2,.9,.25,1)}.k-sw i{transition:transform .25s cubic-bezier(.2,.9,.25,1)}.k-sw{transition:background .2s}.k-slip{animation:k-rise .35s cubic-bezier(.2,.9,.25,1) both}@keyframes k-rise{from{opacity:0;transform:translateY(8px)}}.k-toast{animation:k-rise .25s ease-out}}
+@media print{.k-bar,.k-toast,.k-seg,.k-back{display:none!important}body{background:#fff;color:#000}}
+
+:root{--acc:#3fd99a;--acc-ink:#062014;--tint-a:#0f3a2c;--tint-b:#0a2a22;--bg:#07150f;--paper:#f6fff9;--paper2:#fff3e6}
+@media (prefers-color-scheme:light){:root{--ink:#0b231a;--mute:rgba(11,35,26,.6);--line:rgba(11,35,26,.11);--card2:rgba(11,35,26,.06);--field:rgba(11,35,26,.04);--bar:rgba(243,248,245,.88);--acc:#0c8f58;--acc-ink:#fff;--tint-a:#cdeedd;--tint-b:#e2f5ea;--bg:#f3f8f5;--paper:#eefaf3;--paper2:#fff1e2}}
+.cu-verdict{font:800 clamp(36px,8vw,56px)/1.02 var(--fd);letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin:4px 0 8px}
+.cu-short{color:#ff8f7d}.cu-over{color:#ffc860}.cu-even{color:var(--ok)}
+@media (prefers-color-scheme:light){.cu-short{color:#c2412d}.cu-over{color:#a8670a}}
+.cu-math{font-size:15px;line-height:1.55;color:var(--mute);font-variant-numeric:tabular-nums}
+.cu-math b{color:var(--ink)}
+.cu-den{display:grid;grid-template-columns:minmax(0,1fr) auto 4.6em;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.cu-den:first-of-type{border-top:0}
+.cu-den .ctl{display:flex;align-items:center;background:var(--card2);border-radius:12px}
+.cu-den .ctl button{width:40px;height:40px;font-size:22px;font-weight:600}
+.cu-den .ctl input{width:3.2em;text-align:center;border:0;background:none;font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;height:40px;padding:0}
+.cu-den .v{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums;font-size:14px}
+.cu-den.has .v{color:var(--ink);font-weight:600}
+.cu-grp{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 2px;letter-spacing:.01em}
+.cu-grp:first-child{margin-top:0}
+.cu-po{display:grid;grid-template-columns:7em minmax(0,1fr) 44px;gap:8px;align-items:center;margin-top:8px}
+.cu-po input{height:44px;border-radius:12px;border:1px solid var(--line);background:var(--field);padding:0 12px;font-size:16px;width:100%}
+.cu-bar{display:grid;grid-template-columns:6.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;padding:5px 0}
+.cu-bar i{display:block;height:10px;border-radius:5px;background:var(--card2);position:relative;overflow:hidden}
+.cu-bar i s{position:absolute;top:0;bottom:0;border-radius:5px}
+.cu-bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.cu-pill{font-weight:700;font-variant-numeric:tabular-nums;font-size:14px;padding:4px 10px;border-radius:999px;background:var(--card2)}
+</style>
+</head>
+<body>
+<header class="k-head"><div class="wrap">
+ <div><a class="k-back" href="https://jonathangeorgegatz.github.io/tools/"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2 2 10l8 8"/></svg>Free tools</a><h1 class="k-title" id="ttl">Cash-up</h1></div>
+ <label class="k-pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="dlab">Today</span><input type="date" id="date" aria-label="Choose the night"></label>
+</div></header>
+<main class="wrap k-main">
+ <div class="k-seg" role="tablist" aria-label="Views" id="seg"><span class="thumb"></span>
+  <button role="tab" data-view="night" aria-selected="true">Tonight</button><button role="tab" data-view="hist" aria-selected="false">History</button><button role="tab" data-view="setup" aria-selected="false">Setup</button></div>
+ <div class="k-banner" id="sample" hidden><span>You're looking at a <b>sample bakery</b> with three weeks of nights. Try it, then start fresh.</span><button class="k-ghost" id="mine">Use my shop</button></div>
+
+ <section id="v-night"><div class="k-grid">
+  <div class="k-col">
+   <div class="k-card"><div class="k-ch"><h2>The register says</h2><span class="k-hint" id="startnote"></span></div>
+    <label class="k-field"><span>Cash sales today</span><div><b>$</b><input id="sales" inputmode="decimal" placeholder="0.00" autocomplete="off"></div></label>
+    <div class="k-hint" style="margin:12px 0 6px">Who's closing?</div><div class="k-chips" id="closers" role="group" aria-label="Who's closing"></div>
+   </div>
+   <div class="k-card"><div class="k-ch"><h2>Paid out of the drawer</h2><span class="k-hint" id="potot"></span></div>
+    <p class="k-hint" style="margin:0">Cash you took out today to pay someone: a delivery, supplies, a refund.</p>
+    <div id="pos"></div>
+    <form class="cu-po" id="poadd"><input id="poamt" inputmode="decimal" placeholder="$0.00" aria-label="Amount paid out"><input id="ponote" placeholder="What for?" aria-label="What it was for" autocomplete="off"><button class="k-icon" aria-label="Add paid-out" style="background:var(--acc);color:var(--acc-ink);font-size:22px;font-weight:700">+</button></form>
+   </div>
+   <div class="k-card"><div class="k-ch"><h2>Count the drawer</h2><strong class="k-big" style="font-size:28px" id="ctot">$0.00</strong></div><div id="den"></div>
+    <button class="k-link" id="clearcount" style="margin-top:8px">Clear the count</button></div>
+  </div>
+  <div class="k-col">
+   <div class="k-card" id="answer"><div class="k-ch"><h2>The answer</h2><span class="k-hint" id="ansnote"></span></div>
+    <div class="cu-verdict" id="verdict">—</div><p class="cu-math" id="math"></p><div id="warn"></div></div>
+   <div class="k-card"><div class="k-ch"><h2>Tomorrow's float</h2><span class="k-hint" id="flnote"></span></div><div id="float"></div></div>
+   <div class="k-card"><div class="k-ch"><h2>To the bank</h2></div><div class="k-big" id="deposit">$0.00</div><p class="k-hint" style="margin:4px 0 0">Everything you counted, minus the float you leave.</p></div>
+  </div>
+ </div></section>
+
+ <section id="v-hist" hidden><div class="k-grid">
+  <div class="k-col">
+   <div class="k-card" id="patterncard"><div class="k-ch"><h2>What the nights say</h2></div><div id="pattern"></div></div>
+   <div class="k-card"><div class="k-ch"><h2>By day of the week</h2><span class="k-hint">average over or short</span></div><div id="byday"></div></div>
+   <div class="k-card"><div class="k-ch"><h2>By who closed</h2><span class="k-hint">average over or short</span></div><div id="bycloser"></div></div>
+  </div>
+  <div class="k-card"><div class="k-ch"><h2>Saved nights</h2><span class="k-hint" id="nn"></span></div><ul class="k-list" id="nights"></ul>
+   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px"><button class="k-ghost" id="copy">Copy for your bookkeeper</button><span class="k-hint" id="copied"></span></div></div>
+ </div></section>
+
+ <section id="v-setup" hidden><div class="k-grid">
+  <div class="k-col">
+   <div class="k-card"><div class="k-ch"><h2>Starting float</h2></div><p class="k-hint" style="margin:0 0 6px">The cash you put in the drawer every morning.</p>
+    <div class="k-step"><span id="floatlbl">$150.00</span><span class="ctl"><button data-fl="-500" aria-label="Five dollars less">−</button><span>$5</span><button data-fl="500" aria-label="Five dollars more">+</button></span></div></div>
+   <div class="k-card"><div class="k-ch"><h2>Who closes</h2></div><div id="team"></div>
+    <form class="k-add" id="teamadd"><div class="row"><input class="k-input" id="tname" placeholder="Name" aria-label="Name" autocomplete="off"><button class="k-btn">Add</button></div></form></div>
+  </div>
+  <div class="k-col">
+   <div class="k-card" id="installcard"><div class="k-ch"><h2>Put it on your phone</h2></div><p class="k-hint" style="margin:0 0 12px" id="installtxt">Open it from your home screen like an app. It works with no signal.</p><button class="k-btn" id="install">Add to Home Screen</button></div>
+   <div class="k-card"><div class="k-ch"><h2>Your data</h2></div><p class="k-hint" style="margin:0 0 12px">Saved on this device only. Nothing you type is uploaded. Make a backup to move it to another phone.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="k-ghost" id="bk">Save a backup</button><label class="k-ghost" style="cursor:pointer">Restore<input type="file" id="rs" accept=".json,application/json" hidden></label><button class="k-ghost" id="erase">Erase everything</button></div><p class="k-hint" id="dataq" style="margin:10px 0 0"></p></div>
+  </div>
+ </div></section>
+ <p class="k-foot">Want to build this yourself? Every prompt is in the <a href="build.html">build-along pack</a>. Built on camera in <a href="https://www.youtube.com/@jonathangatz">Build It With AI, Episode 57</a>. Not accounting advice.</p>
+</main>
+<div class="k-bar" id="bar"><div class="wrap"><div class="st" id="status">—</div><button class="k-btn" id="save">Save night</button></div></div>
+<div class="k-toast" id="k-toast" hidden><span></span><button>Undo</button></div>
+<script>
+/* Build It With AI · App Kit v1 (12-20). Small helpers every rebuilt tool shares. No network, no dependencies. */
+window.Kit = (function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const pad = (n) => String(n).padStart(2, "0");
+  const iso = (d) => d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+  const today = () => iso(new Date());
+  const dobj = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+  const addDays = (s, n) => { const d = dobj(s); d.setDate(d.getDate() + n); return iso(d); };
+  const nice = (s) => dobj(s).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+  const money = (c) => "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Saved workspace: one JSON blob per tool, in this browser only.
+  function store(key) {
+    return {
+      load() { try { const t = localStorage.getItem(key); return t ? JSON.parse(t) : null; } catch (e) { return null; } },
+      save(v) { try { localStorage.setItem(key, JSON.stringify(v)); return true; } catch (e) { return false; } },
+      clear() { try { localStorage.removeItem(key); } catch (e) {} }
+    };
+  }
+
+  // Toast with optional Undo (expects #k-toast > span + button).
+  let tT = null, undoFn = null;
+  function toast(msg, onUndo) {
+    const t = $("k-toast"); if (!t) return;
+    t.querySelector("span").textContent = msg;
+    const b = t.querySelector("button"); b.hidden = !onUndo; undoFn = onUndo || null;
+    t.hidden = false; clearTimeout(tT); tT = setTimeout(() => { t.hidden = true; undoFn = null; }, 6000);
+  }
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("#k-toast button")) { const f = undoFn; undoFn = null; $("k-toast").hidden = true; if (f) f(); }
+  });
+
+  // Segmented control: <div class="k-seg"><span class="thumb"></span><button data-view="a">…</button>…</div>
+  function seg(el, onChange) {
+    const btns = [...el.querySelectorAll("button[data-view]")], th = el.querySelector(".thumb");
+    th.style.width = "calc((100% - 8px) / " + btns.length + ")";
+    const set = (v) => { btns.forEach((b, i) => { const on = b.dataset.view === v; b.setAttribute("aria-selected", on); if (on) th.style.transform = "translateX(" + i * 100 + "%)"; }); onChange(v); };
+    btns.forEach((b) => b.addEventListener("click", () => set(b.dataset.view)));
+    return set;
+  }
+
+  // Backup to a file / restore from it (moves your data to another phone or browser).
+  function backup(filename, data) {
+    const blob = new Blob([JSON.stringify({ kit: 1, saved: new Date().toISOString(), data }, null, 1)], { type: "application/json" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename;
+    document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function restore(file) {
+    return file.text().then((t) => { const j = JSON.parse(t); if (!j || j.kit !== 1 || !j.data) throw new Error("not a backup"); return j.data; });
+  }
+
+  // Install to the home screen.
+  const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const ios = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  let deferred = null; const listeners = [];
+  addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferred = e; listeners.forEach((f) => f()); });
+  function install() {
+    if (deferred) { deferred.prompt(); return deferred.userChoice.then((c) => { deferred = null; listeners.forEach((f) => f()); return c.outcome; }); }
+    return Promise.resolve(ios() ? "ios" : "manual");
+  }
+  const installState = () => standalone() ? "installed" : deferred ? "prompt" : ios() ? "ios" : "manual";
+  const onInstallChange = (f) => listeners.push(f);
+
+  // Offline: register the tool's own service worker (sw.js beside the page). Skipped on file:// and in sandboxes.
+  function offline() {
+    if (!("serviceWorker" in navigator) || !/^https?:$/.test(location.protocol)) return;
+    addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+
+  return { $, pad, iso, today, dobj, addDays, nice, money, esc, store, toast, seg, backup, restore, install, installState, onInstallChange, standalone, ios, offline };
+})();
+
+</script>
+<script>
+/* The Cash-Up — engine v1 (EP57, Build It With AI). Pure functions, integer cents only, no DOM, no clock.
+   Works in the browser (window.CashUp) and in Node (module.exports). */
+(function (root) {
+  "use strict";
+  const DENOMS = [
+    { id: "b100", label: "$100", cents: 10000, kind: "bill" }, { id: "b50", label: "$50", cents: 5000, kind: "bill" },
+    { id: "b20", label: "$20", cents: 2000, kind: "bill" },   { id: "b10", label: "$10", cents: 1000, kind: "bill" },
+    { id: "b5", label: "$5", cents: 500, kind: "bill" },      { id: "b1", label: "$1", cents: 100, kind: "bill" },
+    { id: "c25", label: "Quarters", cents: 25, kind: "coin" }, { id: "c10", label: "Dimes", cents: 10, kind: "coin" },
+    { id: "c5", label: "Nickels", cents: 5, kind: "coin" },    { id: "c1", label: "Pennies", cents: 1, kind: "coin" },
+    { id: "r25", label: "Quarter rolls ($10)", cents: 1000, kind: "roll" }, { id: "r10", label: "Dime rolls ($5)", cents: 500, kind: "roll" },
+    { id: "r5", label: "Nickel rolls ($2)", cents: 200, kind: "roll" },     { id: "r1", label: "Penny rolls (50¢)", cents: 50, kind: "roll" }
+  ];
+  const BY_ID = Object.fromEntries(DENOMS.map((d) => [d.id, d]));
+
+  // "$1,234.5" -> 123450 ; null if unreadable or negative
+  function parseMoney(s) {
+    if (typeof s === "number") s = String(s);
+    if (typeof s !== "string") return null;
+    const t = s.trim().replace(/^\$/, "").replace(/,/g, "");
+    if (t === "") return 0;
+    if (!/^\d+(\.\d{1,2})?$/.test(t)) return null;
+    const [d, c = ""] = t.split(".");
+    return parseInt(d, 10) * 100 + (c ? parseInt((c + "0").slice(0, 2), 10) : 0);
+  }
+  function countTotal(counts) {
+    let total = 0; const bad = [];
+    for (const d of DENOMS) {
+      const n = counts && counts[d.id] != null ? counts[d.id] : 0;
+      if (!Number.isInteger(n) || n < 0) { bad.push(d.label); continue; }
+      total += n * d.cents;
+    }
+    return { total, bad };
+  }
+
+  // Which pieces to leave in the drawer for tomorrow: exactly `target` cents, using what was counted,
+  // preferring small change (bounded knapsack over cents, cost grows with the piece's value; rolls stay whole).
+  function floatPlan(counts, target) {
+    if (target <= 0) return { plan: {}, ok: true };
+    const items = [];
+    for (const d of DENOMS) {
+      let n = (counts && counts[d.id]) || 0, k = 1;
+      const w = Math.log10(d.cents) + 1 + (d.kind === "roll" ? 0.5 : 0);
+      while (n > 0) { const m = Math.min(k, n); items.push({ id: d.id, m, v: m * d.cents, w: m * d.cents * w }); n -= m; k *= 2; }
+    }
+    const INF = 1e18, best = new Float64Array(target + 1).fill(INF), from = new Int32Array(target + 1).fill(-1), prev = new Int32Array(target + 1).fill(-1);
+    best[0] = 0;
+    const choice = new Array(items.length);
+    // 0/1 knapsack over binary-split items; track decisions per item layer
+    const layers = [];
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i], took = new Uint8Array(target + 1);
+      for (let c = target; c >= it.v; c--) {
+        if (best[c - it.v] + it.w < best[c]) { best[c] = best[c - it.v] + it.w; took[c] = 1; }
+      }
+      layers.push(took);
+    }
+    if (best[target] >= INF) return { plan: null, ok: false };
+    const plan = {}; let c = target;
+    for (let i = items.length - 1; i >= 0 && c > 0; i--) {
+      if (layers[i][c]) { plan[items[i].id] = (plan[items[i].id] || 0) + items[i].m; c -= items[i].v; }
+    }
+    if (c !== 0) return { plan: null, ok: false };
+    return { plan, ok: true };
+  }
+
+  /* close(night) -> the cash-up.
+     night = { startFloat, cashSales, paidOuts:[{amount, note}], counts:{denomId:int}, nextFloat }  (money in cents) */
+  function close(night) {
+    const warnings = [];
+    const paid = (night.paidOuts || []).reduce((a, p) => a + (p.amount || 0), 0);
+    const { total: counted, bad } = countTotal(night.counts || {});
+    if (bad.length) warnings.push({ kind: "count", detail: "Counts must be whole numbers: " + bad.join(", ") });
+    const expected = (night.startFloat || 0) + (night.cashSales || 0) - paid;
+    const overShort = counted - expected;
+    const nextFloat = night.nextFloat || 0;
+    let deposit = counted - nextFloat, plan = null;
+    if (nextFloat > counted) { warnings.push({ kind: "float", detail: "There isn't enough cash to leave tomorrow's float." }); deposit = 0; }
+    else { const fp = floatPlan(night.counts || {}, nextFloat); plan = fp.plan; if (!fp.ok) warnings.push({ kind: "change", detail: "The pieces counted can't make tomorrow's float exactly. Get change." }); }
+    return { counted, expected, paidOut: paid, overShort, deposit, floatPlan: plan, warnings,
+      math: { startFloat: night.startFloat || 0, cashSales: night.cashSales || 0, paidOut: paid } };
+  }
+
+  const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  function weekday(iso) { const [y, m, d] = iso.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)).getUTCDay(); }
+
+  /* patterns(nights) — nights: [{date:"YYYY-MM-DD", closer, overShort}] (cents).
+     Finds a weekday or a closer whose nights keep coming up short, and says when the two can't be told apart. */
+  function patterns(nights, opts) {
+    const o = Object.assign({ minNights: 3, shortCents: 1000 }, opts || {});
+    const group = (key) => {
+      const g = {};
+      for (const n of nights) { const k = key(n); (g[k] = g[k] || []).push(n); }
+      return Object.entries(g).map(([k, list]) => {
+        const sum = list.reduce((a, n) => a + n.overShort, 0);
+        const shorts = list.filter((n) => n.overShort <= -o.shortCents).length;
+        return { key: k, nights: list.length, total: sum, avg: Math.round(sum / list.length), shortNights: shorts, dates: list.map((n) => n.date) };
+      }).sort((a, b) => a.avg - b.avg);
+    };
+    const byDay = group((n) => WEEKDAYS[weekday(n.date)]);
+    const byCloser = group((n) => n.closer || "Unknown");
+    const flag = (rows) => rows.filter((r) => r.shortNights >= o.minNights && r.shortNights / r.nights >= 0.75);
+    const dayFlags = flag(byDay), closerFlags = flag(byCloser);
+    const shortNights = nights.filter((n) => n.overShort <= -o.shortCents);
+    const findings = [];
+    for (const d of dayFlags) {
+      const dn = nights.filter((n) => WEEKDAYS[weekday(n.date)] === d.key);
+      const closers = [...new Set(dn.map((n) => n.closer || "Unknown"))];
+      const tangled = closers.length === 1 && byCloser.find((c) => c.key === closers[0]).nights === dn.length;
+      findings.push({ kind: "weekday", day: d.key, nights: d.nights, avg: d.avg, total: d.total,
+        tangledWith: tangled ? closers[0] : null });
+    }
+    for (const c of closerFlags) if (!findings.some((f) => f.tangledWith === c.key)) findings.push({ kind: "closer", closer: c.key, nights: c.nights, avg: c.avg, total: c.total });
+    return { byDay, byCloser, findings, shortNights: shortNights.length };
+  }
+
+  const api = { DENOMS, BY_ID, parseMoney, countTotal, floatPlan, close, patterns, WEEKDAYS, weekday };
+  if (typeof module !== "undefined" && module.exports) module.exports = api; else root.CashUp = api;
+})(typeof self !== "undefined" ? self : this);
+
+</script>
+<script>
+{
+const K=window.Kit,C=window.CashUp,$=K.$,esc=K.esc,money=K.money;
+const DB=K.store('cashup.v1');
+const SAMPLE=[{"date": "2026-11-23", "closer": "Rosa", "cashSales": 40140, "startFloat": 15000, "paidOuts": [], "expected": 55140, "counted": 55215, "overShort": 75, "nextFloat": 15000, "deposit": 40215}, {"date": "2026-11-24", "closer": "Milo", "cashSales": 68900, "startFloat": 15000, "paidOuts": [], "expected": 83900, "counted": 79875, "overShort": -4025, "nextFloat": 15000, "deposit": 64875}, {"date": "2026-11-25", "closer": "Dee", "cashSales": 49590, "startFloat": 15000, "paidOuts": [], "expected": 64590, "counted": 64565, "overShort": -25, "nextFloat": 15000, "deposit": 49565}, {"date": "2026-11-26", "closer": "Rosa", "cashSales": 62440, "startFloat": 15000, "paidOuts": [], "expected": 77440, "counted": 77490, "overShort": 50, "nextFloat": 15000, "deposit": 62490}, {"date": "2026-11-27", "closer": "Dee", "cashSales": 70565, "startFloat": 15000, "paidOuts": [{"amount": 2500, "note": "Window cleaner"}], "expected": 83065, "counted": 83065, "overShort": 0, "nextFloat": 15000, "deposit": 68065}, {"date": "2026-11-28", "closer": "Dee", "cashSales": 75615, "startFloat": 15000, "paidOuts": [], "expected": 90615, "counted": 90515, "overShort": -100, "nextFloat": 15000, "deposit": 75515}, {"date": "2026-11-29", "closer": "Rosa", "cashSales": 68940, "startFloat": 15000, "paidOuts": [], "expected": 83940, "counted": 83990, "overShort": 50, "nextFloat": 15000, "deposit": 68990}, {"date": "2026-11-30", "closer": "Rosa", "cashSales": 58300, "startFloat": 15000, "paidOuts": [], "expected": 73300, "counted": 73375, "overShort": 75, "nextFloat": 15000, "deposit": 58375}, {"date": "2026-12-01", "closer": "Milo", "cashSales": 72965, "startFloat": 15000, "paidOuts": [], "expected": 87965, "counted": 83790, "overShort": -4175, "nextFloat": 15000, "deposit": 68790}, {"date": "2026-12-02", "closer": "Dee", "cashSales": 65940, "startFloat": 15000, "paidOuts": [], "expected": 80940, "counted": 81015, "overShort": 75, "nextFloat": 15000, "deposit": 66015}, {"date": "2026-12-03", "closer": "Rosa", "cashSales": 45190, "startFloat": 15000, "paidOuts": [], "expected": 60190, "counted": 60190, "overShort": 0, "nextFloat": 15000, "deposit": 45190}, {"date": "2026-12-04", "closer": "Dee", "cashSales": 45165, "startFloat": 15000, "paidOuts": [{"amount": 2500, "note": "Window cleaner"}], "expected": 57665, "counted": 57565, "overShort": -100, "nextFloat": 15000, "deposit": 42565}, {"date": "2026-12-05", "closer": "Dee", "cashSales": 45990, "startFloat": 15000, "paidOuts": [], "expected": 60990, "counted": 61040, "overShort": 50, "nextFloat": 15000, "deposit": 46040}, {"date": "2026-12-06", "closer": "Rosa", "cashSales": 64115, "startFloat": 15000, "paidOuts": [], "expected": 79115, "counted": 79190, "overShort": 75, "nextFloat": 15000, "deposit": 64190}, {"date": "2026-12-07", "closer": "Rosa", "cashSales": 60040, "startFloat": 15000, "paidOuts": [], "expected": 75040, "counted": 75115, "overShort": 75, "nextFloat": 15000, "deposit": 60115}, {"date": "2026-12-08", "closer": "Milo", "cashSales": 64590, "startFloat": 15000, "paidOuts": [], "expected": 79590, "counted": 75290, "overShort": -4300, "nextFloat": 15000, "deposit": 60290, "counts": {"b100": 1, "b20": 22, "b10": 9, "b5": 13, "b1": 41, "r25": 1, "c25": 18, "c10": 21, "c5": 6}}, {"date": "2026-12-09", "closer": "Dee", "cashSales": 49215, "startFloat": 15000, "paidOuts": [], "expected": 64215, "counted": 64240, "overShort": 25, "nextFloat": 15000, "deposit": 49240}, {"date": "2026-12-10", "closer": "Rosa", "cashSales": 58215, "startFloat": 15000, "paidOuts": [], "expected": 73215, "counted": 73265, "overShort": 50, "nextFloat": 15000, "deposit": 58265}, {"date": "2026-12-11", "closer": "Dee", "cashSales": 60800, "startFloat": 15000, "paidOuts": [{"amount": 2500, "note": "Window cleaner"}], "expected": 73300, "counted": 73290, "overShort": -10, "nextFloat": 15000, "deposit": 58290}, {"date": "2026-12-12", "closer": "Dee", "cashSales": 60800, "startFloat": 15000, "paidOuts": [], "expected": 75800, "counted": 75850, "overShort": 50, "nextFloat": 15000, "deposit": 60850}, {"date": "2026-12-13", "closer": "Rosa", "cashSales": 40590, "startFloat": 15000, "paidOuts": [], "expected": 55590, "counted": 55565, "overShort": -25, "nextFloat": 15000, "deposit": 40565}];
+let S,view='night',armed=false;
+const fresh=()=>({team:[],startFloat:15000,nights:{},drafts:{},sample:false});
+function seed(){S=fresh();S.sample=true;S.team=['Rosa','Milo','Dee'];SAMPLE.forEach(n=>S.nights[n.date]=n);}
+const save=()=>DB.save(S);
+const snap=()=>{const u=JSON.stringify(S);return()=>{S=JSON.parse(u);save();render()}};
+const signed=c=>c===0?'Balanced':(c<0?money(-c)+' short':money(c)+' over');
+const cls=c=>c===0?'cu-even':(c<0?'cu-short':'cu-over');
+function draft(date){
+  if(!S.drafts[date]){const n=S.nights[date];S.drafts[date]=n?{sales:(n.cashSales/100).toFixed(2),closer:n.closer||'',paidOuts:JSON.parse(JSON.stringify(n.paidOuts||[])),counts:Object.assign({},n.counts||{})}:{sales:'',closer:S.team[0]||'',paidOuts:[],counts:{}}}
+  return S.drafts[date];
+}
+function compute(date){
+  const d=draft(date),sales=C.parseMoney(d.sales);
+  if(sales===null)return{d,bad:true};
+  const r=C.close({startFloat:S.startFloat,cashSales:sales,paidOuts:d.paidOuts,counts:d.counts,nextFloat:S.startFloat});
+  r.sales=sales;r.d=d;r.any=Object.values(d.counts).some(v=>v>0);return r;
+}
+function title(){return view==='hist'?'History':view==='setup'?'Setup':'Cash-up'}
+function renderNight(){
+  const date=$('date').value,r=compute(date),d=r.d;
+  $('ttl').textContent=title();$('dlab').textContent=date===K.today()?'Today':K.nice(date);
+  $('sample').hidden=!S.sample;
+  if(document.activeElement!==$('sales'))$('sales').value=d.sales;
+  $('startnote').textContent='Started with '+money(S.startFloat);
+  $('closers').innerHTML=S.team.length?S.team.map(n=>`<button class="k-chip" data-closer="${esc(n)}" aria-pressed="${n===d.closer}">${esc(n)}</button>`).join(''):`<span class="k-hint">Add who closes in Setup.</span>`;
+  $('pos').innerHTML=d.paidOuts.map((p,i)=>`<div class="k-step" style="padding:10px 0"><span><b>${money(p.amount)}</b> <span class="k-sub">${esc(p.note||'')}</span></span><button class="k-icon" data-delpo="${i}" aria-label="Remove paid-out">✕</button></div>`).join('');
+  const pt=d.paidOuts.reduce((a,p)=>a+p.amount,0);$('potot').textContent=pt?money(pt)+' out':'';
+  // count rows (rebuild only when not typing in one)
+  if(!document.activeElement||!document.activeElement.dataset.cnt){
+    let h='',grp='';
+    for(const x of C.DENOMS){const g={bill:'Bills',coin:'Coins',roll:'Rolls'}[x.kind];if(g!==grp){h+=`<div class="cu-grp">${g}</div>`;grp=g}
+      const n=d.counts[x.id]||0;
+      h+=`<div class="cu-den${n?' has':''}"><span>${x.label}</span><span class="ctl"><button data-dec="${x.id}" aria-label="One less ${x.label}">−</button><input data-cnt="${x.id}" inputmode="numeric" value="${n||''}" placeholder="0" aria-label="${x.label} count"><button data-inc="${x.id}" aria-label="One more ${x.label}">+</button></span><span class="v">${money(n*x.cents)}</span></div>`}
+    $('den').innerHTML=h;
+  }else{for(const x of C.DENOMS){const row=document.querySelector(`[data-cnt="${x.id}"]`).closest('.cu-den'),n=d.counts[x.id]||0;row.classList.toggle('has',!!n);row.querySelector('.v').textContent=money(n*x.cents)}}
+  if(r.bad){$('ctot').textContent='—';$('verdict').textContent='—';$('verdict').className='cu-verdict';$('math').textContent='Cash sales should be an amount, like 612.40.';$('float').innerHTML='';$('deposit').textContent='—';$('save').disabled=true;$('status').innerHTML='Check the cash sales<b>—</b>';return}
+  $('ctot').textContent=money(r.counted);
+  if(!r.any){$('verdict').textContent='Count the drawer';$('verdict').className='cu-verdict';$('verdict').style.fontSize='28px'}
+  else{$('verdict').style.fontSize='';$('verdict').textContent=signed(r.overShort);$('verdict').className='cu-verdict '+cls(r.overShort)}
+  $('math').innerHTML=`<b>${money(S.startFloat)}</b> you started with + <b>${money(r.sales)}</b> cash sales${r.paidOut?` − <b>${money(r.paidOut)}</b> paid out`:''} = <b>${money(r.expected)}</b> should be in the drawer. You counted <b>${money(r.counted)}</b>.`;
+  $('ansnote').textContent=r.any&&r.overShort===0?'To the cent':'';
+  $('warn').innerHTML=r.warnings.filter(w=>r.any||w.kind==='count').map(w=>`<div class="k-info warn"><span>${esc(w.detail)}</span></div>`).join('')+
+    (r.any&&r.overShort<=-500&&!r.paidOut?`<div class="k-info"><span>Short with nothing paid out. Did cash leave the drawer today to pay someone? Add it above.</span></div>`:'');
+  $('flnote').textContent='Leave '+money(S.startFloat);
+  if(r.any&&r.floatPlan){const parts=C.DENOMS.filter(x=>r.floatPlan[x.id]).map(x=>`<div class="k-step" style="padding:8px 0"><span>${x.label}</span><b>${r.floatPlan[x.id]} <span class="k-sub">${money(r.floatPlan[x.id]*x.cents)}</span></b></div>`);$('float').innerHTML=parts.join('')||'<p class="k-hint">No float.</p>'}
+  else $('float').innerHTML=`<div class="k-place">Count the drawer and this shows exactly which bills and coins to leave.</div>`;
+  $('deposit').textContent=r.any?money(r.deposit):'—';
+  const saved=!!S.nights[date];$('save').textContent=saved?'Update night':'Save night';$('save').disabled=!r.any;
+  $('status').innerHTML=r.any?`${saved?'Saved · ':''}Tonight<b class="${r.overShort===0?'ok':''}">${signed(r.overShort)}</b>`:`Nothing counted yet<b>${money(0)}</b>`;
+}
+function nightsList(){return Object.values(S.nights).sort((a,b)=>a.date<b.date?-1:1)}
+function bars(rows){const max=Math.max(1,...rows.map(r=>Math.abs(r.avg)));
+  return rows.map(r=>{const w=Math.abs(r.avg)/max*50,neg=r.avg<0;return `<div class="cu-bar"><span>${esc(r.key)}</span><i><s style="${neg?`right:50%;width:${w}%`:`left:50%;width:${w}%`};background:${r.avg===0?'var(--line)':neg?'#ff8f7d':'var(--ok)'}"></s></i><span class="${cls(r.avg)}">${r.avg===0?'$0.00':(r.avg<0?'−':'+')+money(Math.abs(r.avg))}</span></div>`}).join('')}
+function renderHist(){
+  const list=nightsList(),p=C.patterns(list);
+  $('nn').textContent=list.length?list.length+' nights':'';
+  $('nights').innerHTML=list.slice().reverse().map(n=>`<li><button class="k-link" data-open="${n.date}" style="font-size:16px">${K.nice(n.date)}</button><span style="display:flex;gap:8px;align-items:center"><span class="k-hint">${esc(n.closer||'')}</span><span class="cu-pill ${cls(n.overShort)}">${n.overShort===0?'Balanced':(n.overShort<0?'−':'+')+money(Math.abs(n.overShort))}</span></span></li>`).join('')||'<li class="k-hint">No nights saved yet.</li>';
+  let h='';
+  if(list.length<5)h='<p class="k-hint" style="margin:0">Save a week or two of nights and patterns show up here.</p>';
+  else if(!p.findings.length)h=`<p style="margin:0"><b>No pattern.</b> <span class="k-hint">Over and short nights are scattered, which is what normal mistakes look like.</span></p>`;
+  else h=p.findings.map(f=>f.kind==='weekday'?`<p style="margin:0 0 8px;font-size:17px"><b>${f.day}s keep coming up short:</b> ${money(-f.avg)} on average, ${money(-f.total)} across ${f.nights} ${f.day}s.</p>`+
+    (f.tangledWith?`<div class="k-info warn"><span>${esc(f.tangledWith)} closes every ${f.day}, so these numbers can't tell a person from a day. Before blaming anyone, ask what else is different on ${f.day}s: a delivery, a supplier paid in cash, a different register.</span></div>`:'')
+    :`<p style="margin:0 0 8px;font-size:17px"><b>${esc(f.closer)}'s nights keep coming up short:</b> ${money(-f.avg)} on average over ${f.nights} nights. Watch one close together before deciding anything.</p>`).join('');
+  $('pattern').innerHTML=h;
+  $('byday').innerHTML=list.length?bars(C.WEEKDAYS.map(k=>p.byDay.find(r=>r.key===k)).filter(Boolean)):'<p class="k-hint">Nothing yet.</p>';
+  $('bycloser').innerHTML=list.length?bars(p.byCloser):'<p class="k-hint">Nothing yet.</p>';
+}
+function renderSetup(){
+  $('floatlbl').textContent=money(S.startFloat);
+  $('team').innerHTML=S.team.length?S.team.map((n,i)=>`<div class="k-step"><span>${esc(n)}</span><button class="k-icon" data-rmteam="${i}" aria-label="Remove ${esc(n)}">✕</button></div>`).join(''):'<div class="k-empty"><p class="big">No one yet</p><p>Add the people who close up, so each night knows who counted.</p></div>';
+  const st=K.installState();$('installcard').hidden=st==='installed';$('install').hidden=st==='ios';
+  $('installtxt').textContent=st==='ios'?'In Safari, tap the Share button, then "Add to Home Screen". It opens like an app and works with no signal.':st==='manual'?'In your browser menu, choose "Install app" or "Add to Home Screen". It opens like an app and works with no signal.':'Open it from your home screen like an app. It works with no signal.';
+}
+function render(){renderNight();renderHist();renderSetup()}
+
+S=DB.load()||(seed(),S);
+$('date').value=K.today();
+const go=K.seg($('seg'),v=>{view=v;['night','hist','setup'].forEach(k=>$('v-'+k).hidden=k!==v);$('bar').hidden=v!=='night';$('ttl').textContent=title()});
+$('date').onchange=()=>{if(!$('date').value)$('date').value=K.today();render()};
+$('sales').oninput=e=>{draft($('date').value).sales=e.target.value;save();renderNight()};
+document.addEventListener('input',e=>{const id=e.target.dataset.cnt;if(!id)return;const v=e.target.value.replace(/[^0-9]/g,'');e.target.value=v;draft($('date').value).counts[id]=v===''?0:Math.min(9999,parseInt(v,10));save();renderNight()});
+document.addEventListener('focusout',e=>{if(e.target.dataset&&e.target.dataset.cnt)setTimeout(renderNight,0)});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t||t.closest('#k-toast'))return;const date=$('date').value,d=draft(date);
+  if(t.dataset.inc||t.dataset.dec){const id=t.dataset.inc||t.dataset.dec;d.counts[id]=Math.max(0,(d.counts[id]||0)+(t.dataset.inc?1:-1));save();renderNight();return}
+  if(t.dataset.closer){d.closer=t.dataset.closer;save();renderNight();return}
+  if(t.dataset.delpo){const u=snap();d.paidOuts.splice(+t.dataset.delpo,1);save();renderNight();K.toast('Paid-out removed',u);return}
+  if(t.dataset.open){$('date').value=t.dataset.open;delete S.drafts[t.dataset.open];go('night');render();return}
+  if(t.dataset.fl){S.startFloat=Math.max(0,Math.min(200000,S.startFloat+ +t.dataset.fl));save();render();return}
+  if(t.dataset.rmteam){const u=snap(),n=S.team.splice(+t.dataset.rmteam,1)[0];S.sample=false;save();render();K.toast(n+' removed',u);return}
+});
+$('poadd').onsubmit=e=>{e.preventDefault();const a=C.parseMoney($('poamt').value);if(!a){$('poamt').focus();return}
+  draft($('date').value).paidOuts.push({amount:a,note:$('ponote').value.trim().slice(0,60)});$('poamt').value='';$('ponote').value='';save();renderNight()};
+$('clearcount').onclick=()=>{const u=snap();draft($('date').value).counts={};save();renderNight();K.toast('Count cleared',u)};
+$('teamadd').onsubmit=e=>{e.preventDefault();const v=$('tname').value.replace(/[,\n]/g,' ').trim().slice(0,30);if(!v||S.team.some(x=>x.toLowerCase()===v.toLowerCase()))return;S.team.push(v);$('tname').value='';S.sample=false;save();render()};
+$('save').onclick=()=>{const date=$('date').value,r=compute(date);if(r.bad||!r.any)return;const u=snap();
+  S.nights[date]={date,closer:r.d.closer,cashSales:r.sales,startFloat:S.startFloat,paidOuts:r.d.paidOuts.slice(),counts:Object.assign({},r.d.counts),expected:r.expected,counted:r.counted,overShort:r.overShort,nextFloat:S.startFloat,deposit:r.deposit};
+  save();render();K.toast(K.nice(date)+' saved: '+signed(r.overShort),u)};
+$('mine').onclick=()=>{const u=snap(),f=S.startFloat;S=fresh();S.startFloat=f;save();go('setup');render();K.toast('Sample cleared',u);$('tname').focus()};
+$('copy').onclick=async()=>{const L=['date,closer,cash_sales,paid_out,should_be,counted,over_short,deposit'];
+  nightsList().forEach(n=>L.push([n.date,n.closer||'',(n.cashSales/100).toFixed(2),((n.paidOuts||[]).reduce((a,p)=>a+p.amount,0)/100).toFixed(2),(n.expected/100).toFixed(2),(n.counted/100).toFixed(2),(n.overShort/100).toFixed(2),(n.deposit/100).toFixed(2)].join(',')));
+  try{await navigator.clipboard.writeText(L.join('\n'));$('copied').textContent='Copied. Paste it into a sheet or an email.'}catch(err){$('copied').textContent='This browser blocked copying.'}};
+$('install').onclick=()=>K.install().then(()=>renderSetup());K.onInstallChange(renderSetup);
+$('bk').onclick=()=>{K.backup('cash-up-backup-'+K.today()+'.json',S);$('dataq').textContent='Backup saved to your downloads.'};
+$('rs').onchange=e=>{const f=e.target.files[0];if(!f)return;K.restore(f).then(d=>{if(!d.nights||!d.team)throw 0;const u=snap();S=d;save();render();K.toast('Backup restored',u);$('dataq').textContent=''}).catch(()=>{$('dataq').textContent="That file isn't a Cash-Up backup."});e.target.value=''};
+$('erase').onclick=()=>{if(!armed){armed=true;$('dataq').textContent='Tap Erase again to delete your nights, team and settings from this device.';return}armed=false;$('dataq').textContent='';const u=snap();S=fresh();save();render();go('night');K.toast('Erased',u)};
+go('night');render();K.offline();
+}
+
+</script>
+<script data-goatcounter="https://classagatz.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
